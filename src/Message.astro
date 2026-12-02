@@ -1,0 +1,13 @@
+---
+interface Props { heading: string; body: string; }
+const { heading, body } = Astro.props;
+---
+<div class="example-message">
+  <h2>{heading}</h2>
+  <p>{body}</p>
+</div>
+<style>
+  .example-message { padding: var(--sk-space-6); }
+  h2 { margin: 0 0 var(--sk-space-3); }
+  p { margin: 0; overflow-wrap: anywhere; }
+</style>

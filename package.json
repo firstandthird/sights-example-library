@@ -1,0 +1,36 @@
+{
+  "name": "@firstandthird/sights-example-library",
+  "version": "0.1.0",
+  "description": "Minimal Sights installation-test library",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "examples",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/firstandthird/sights-example-library.git"
+  },
+  "scripts": {
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "0.34.52"
+  },
+  "peerDependencies": {
+    "@firstandthird/sights-foundation": ">=0.1.0 <0.2.0",
+    "astro": "^7.2.9"
+  },
+  "devDependencies": {
+    "tsx": "4.23.13"
+  },
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://npm.pkg.github.com"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

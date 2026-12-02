@@ -1,0 +1,17 @@
+{
+  "$schema": "../../.sights/page.schema.json",
+  "schemaVersion": 1,
+  "kind": "templated",
+  "id": "example-library",
+  "route": "/example-library/",
+  "shell": "default",
+  "seo": {
+    "title": "Example library",
+    "description": "Installation test for the example Sights library."
+  },
+  "template": "example--landing",
+  "data": {
+    "heading": "Library installed",
+    "body": "This message comes from the example Sights library."
+  }
+}
