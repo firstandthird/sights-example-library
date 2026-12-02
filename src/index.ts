@@ -1,7 +1,7 @@
 import { Type } from "@sinclair/typebox";
-import { defineComponent } from "@firstandthird/sights-foundation/component-contract";
-import { defineLibrary, libraryFile } from "@firstandthird/sights-foundation/library-contract";
-import { defineTemplate } from "@firstandthird/sights-foundation/extensions";
+import { defineComponent } from "@firstandthird/sights-library-kit/component-contract";
+import { defineLibrary, libraryFile } from "@firstandthird/sights-library-kit/library-contract";
+import { defineTemplate } from "@firstandthird/sights-library-kit/extensions";
 
 export const messageSchema = Type.Object({
   heading: Type.String({ minLength: 1, maxLength: 160, pattern: "\\S" }),
@@ -30,7 +30,7 @@ export const landing = defineTemplate({
 });
 export const exampleLibrary = defineLibrary({
   apiVersion: 1, id: "example", packageName: "@firstandthird/sights-example-library",
-  version: "0.1.0", sights: ">=0.32.0 <0.33.0",
+  version: "0.2.0", sights: ">=0.32.0 <0.33.0",
   summary: "Minimal component, purpose, and template for installation testing.",
   components: [message], templates: [landing],
   purposes: [{ schemaVersion: 1, id: "example--confirm-installation", name: "Confirm library installation",

@@ -1,6 +1,6 @@
 {
   "name": "@firstandthird/sights-example-library",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Minimal Sights installation-test library",
   "type": "module",
   "exports": {
@@ -9,28 +9,41 @@
   "files": [
     "src",
     "examples",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/firstandthird/sights-example-library.git"
   },
   "scripts": {
-    "test": "tsx --test tests/*.test.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "astro check --root preview",
+    "build:preview": "astro build --root preview",
+    "dev": "astro dev --root preview --host 0.0.0.0",
+    "check": "pnpm typecheck && pnpm test && pnpm build:preview && node tests/preview-output.mjs"
   },
   "dependencies": {
-    "@sinclair/typebox": "0.34.52"
+    "@sinclair/typebox": "0.34.52",
+    "@firstandthird/sights-library-kit": "github:firstandthird/sights-library-kit#v0.1.0"
   },
   "peerDependencies": {
-    "@firstandthird/sights-foundation": ">=0.1.0 <0.2.0",
     "astro": "^7.2.9"
   },
   "devDependencies": {
-    "tsx": "4.23.13"
+    "tsx": "4.23.13",
+    "astro": "7.2.9",
+    "@astrojs/check": "0.9.10",
+    "typescript": "5.9.3",
+    "@types/node": "24.13.3"
   },
   "publishConfig": {
-    "access": "restricted",
-    "registry": "https://npm.pkg.github.com"
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
   },
-  "packageManager": "pnpm@10.33.0"
+  "packageManager": "pnpm@10.33.0",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  }
 }

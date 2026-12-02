@@ -21,3 +21,19 @@ test("template resolves the example component", () => {
   assert.equal(sections[0].component, message.name);
   assert.deepEqual(sections[0].props, data);
 });
+
+import { validateLibrary, resolveTemplate } from "@firstandthird/sights-library-kit";
+test("public kit validates the complete package", () => validateLibrary(exampleLibrary));
+test("public kit validates template input and resolved props", () => {
+  assert.equal(resolveTemplate(exampleLibrary, landing.name, { heading: "Installed", body: "Public kit" }).length, 1);
+  assert.throws(() => resolveTemplate(exampleLibrary, landing.name, { heading: 5, body: "Public kit" }), /heading/);
+});
+test("package and manifest versions agree without private runtime peers", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const pkg = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
+  assert.equal(pkg.name, exampleLibrary.packageName);
+  assert.equal(pkg.version, exampleLibrary.version);
+  for (const name of Object.keys({ ...pkg.dependencies, ...pkg.peerDependencies, ...pkg.devDependencies })) {
+    assert.ok(!["@firstandthird/sights", "@firstandthird/sights-foundation", "@firstandthird/sights-core-components"].includes(name));
+  }
+});
