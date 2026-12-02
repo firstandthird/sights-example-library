@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const html = readFileSync('preview/dist/index.html', 'utf8');
+assert.match(html, /Library installed/);
+assert.match(html, /Template installed/);
+assert.match(html, /&lt;script&gt;/);
+assert.doesNotMatch(html, /<script[\s>]/i);
+assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1);
+assert.match(html, /noindex,nofollow/);
+console.log('Gallery: component + template rendered, HTML escaped, one h1, zero scripts.');

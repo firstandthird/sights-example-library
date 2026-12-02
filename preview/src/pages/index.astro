@@ -1,0 +1,37 @@
+---
+import { exampleLibrary, landing, messageSchema } from '@firstandthird/sights-example-library';
+import { validateLibrary, resolveTemplate } from '@firstandthird/sights-library-kit';
+import type { Static } from '@sinclair/typebox';
+import Message from '../../../src/Message.astro';
+validateLibrary(exampleLibrary);
+const renderers = { 'example--message': Message };
+const templateSections = resolveTemplate(exampleLibrary, landing.name, {
+  heading: 'Template installed', body: 'A template resolves to the registered message component.',
+});
+const escaped = { heading: 'Escaping check', body: '<script>alert("not executed")</script>' };
+---
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="robots" content="noindex,nofollow" /><title>Example library gallery</title></head>
+  <body><main>
+    <h1>Example library gallery</h1>
+    <p>Standalone authoring preview. Reference tokens only; this is not a Sights site.</p>
+    {exampleLibrary.components.map(component => {
+      const Renderer = renderers[component.name];
+      return component.examples.map(example => <section aria-label={example.name}><Renderer {...example.props} /></section>);
+    })}
+    {templateSections.map(section => {
+      const Renderer = renderers[section.component as keyof typeof renderers];
+      return <section aria-label="Template"><Renderer {...section.props as Static<typeof messageSchema>} /></section>;
+    })}
+    <section aria-label="Escaped content"><Message {...escaped} /></section>
+  </main></body>
+</html>
+<style is:global>
+  :root { --sk-space-3: 0.75rem; --sk-space-6: 1.5rem; --sk-space-8: 2rem; --sk-font-size-heading: 1.5rem; --sk-font-size-body: 1rem; --sk-line-height-heading: 1.2; --sk-line-height-body: 1.6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; color: #17212b; background: #f4f6f8; font-size: var(--sk-font-size-body); line-height: var(--sk-line-height-body); }
+  main { max-width: 64rem; padding: var(--sk-space-6); margin: auto; }
+  section { background: white; border: 1px solid #ccd2d8; margin-block: var(--sk-space-8); overflow-wrap: anywhere; }
+  h1, h2 { font-size: var(--sk-font-size-heading); line-height: var(--sk-line-height-heading); }
+</style>

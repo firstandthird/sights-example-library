@@ -1,61 +1,63 @@
 # Sights example library
 
-A minimal, static-first fixture for testing package installation and explicit
-library registration. Contains exactly one of each:
+**Use this repository as a GitHub template to create a Sights component library.**
+Author, test, and preview without access to the private Sights engine.
+Public kit: [sights-library-kit](https://github.com/firstandthird/sights-library-kit).
+Agent entrypoint: [AGENTS.md](AGENTS.md). Full workflow: [authoring guide](docs/authoring.md).
 
-- Component: `example--message` — escaped heading and plain-text body.
-- Purpose: `example--confirm-installation` — editorial installation-test guidance.
-- Template: `example--landing` — resolves to the message component.
+Exactly one component (`example--message`), purpose
+(`example--confirm-installation`), and template (`example--landing`). MIT licensed.
 
-## Install in a Sights site
+## Author locally
 
-Requires Sights `>=0.32.0 <0.33.0`, foundation `>=0.1.0 <0.2.0`, and Astro `^7.2.9`.
-The library API landed in Sights main; check that compatible engine/foundation
-packages are actually released before relying on registry installation.
-Private repository installs require GitHub access. No npm release of this
-example package is required for a Git installation.
+Requires Node 22.12+ and pnpm 10.33.0. No tokens or private registry setup:
 
 ```sh
-pnpm add 'github:firstandthird/sights-example-library#v0.1.0'
-```
-
-Register in the existing trusted `site.config.ts` (keep all other site settings):
-
-```ts
-import { exampleLibrary } from '@firstandthird/sights-example-library';
-// Inside defineSite({ ... }):
-// libraries: [exampleLibrary],
-```
-
-Copy `examples/page.json` to `content/pages/example-library.json`, then run:
-
-```sh
-pnpm exec sights sync-docs
-pnpm exec sights validate
-pnpm exec astro build
-```
-
-Confirm the generated library/component/template/purpose catalogs include the
-`example` contributions. The template page renders at `/example-library/`.
-The site supplies its normal page heading/shell. The message uses an h2.
-Installation alone does not register code, change themes, or create pages.
-The linked template can change when its library version changes.
-
-For a composed page, use a section with `component: "example--message"` and
-`props: { "heading": "Library installed", "body": "Example message." }`.
-
-## Local development and packaging
-
-```sh
-pnpm install
-pnpm test
+pnpm install --frozen-lockfile
+pnpm check
+pnpm dev
 pnpm pack
 ```
 
-For an unreleased Sights checkout, install public dependencies with
-`pnpm install --config.auto-install-peers=false` and link its
-`packages/sights-foundation` as `node_modules/@firstandthird/sights-foundation`.
-This is a development-only link; it is not part of the package or lockfile.
-The consumer can install the resulting tarball with `pnpm add /path/to/file.tgz`.
-Tests cover contribution references, renderer existence, strict content schema,
-and template resolution. No client scripts, server handlers, or external assets.
+The standalone Astro gallery renders component examples, template output, and
+an escaping fixture using reference theme tokens. `pnpm check` typechecks,
+validates contracts/data, builds the gallery, and asserts escaped HTML and zero
+page scripts. Manually review responsive layout, zoom, keyboard and screen
+reader behavior. This is not a full Sights site or a production theme compiler.
+The package tarball includes source, example page, README and license—not preview
+output, tests, credentials or dependencies. Source TypeScript is supported by
+Astro and tsx hosts; this is not a plain-Node compiled JavaScript package.
+
+## Install in a compatible Sights host
+
+For maintainers with Sights `>=0.32.0 <0.33.0` and Astro `^7.2.9`:
+
+```sh
+pnpm add '@firstandthird/sights-example-library@github:firstandthird/sights-example-library#v0.2.0'
+```
+
+Keep existing site settings and add this trusted registration:
+
+```ts
+import { exampleLibrary } from '@firstandthird/sights-example-library';
+// Inside your existing defineSite({ ... }):
+// libraries: [exampleLibrary],
+```
+
+Copy `examples/page.json` to `content/pages/example-library.json` and run
+`sights sync-docs`, `sights validate`, and `astro build`. Confirm catalogs include
+all three contributions and the template renders at `/example-library/`.
+A compatible engine release is a host prerequisite, not an author prerequisite.
+No npm release of this example or kit is required for tagged Git installation.
+Installation never automatically registers code, creates pages, or changes themes.
+Templates are linked: updates can change every page using the template.
+The host supplies its page heading; the message uses h2 and escaped plain text.
+
+For a composed page use `component: "example--message"` and
+`props: { "heading": "Library installed", "body": "Example message." }`.
+
+## Compatibility and upgrades
+
+Version 0.2 removes the private foundation peer and uses public kit 0.1.
+Existing version 0.1 remains an immutable historical installation fixture.
+Do not follow its local-foundation symlink instructions for new libraries.

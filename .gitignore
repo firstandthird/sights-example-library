@@ -1,2 +1,4 @@
 node_modules/
 *.tgz
+preview/dist/
+preview/.astro/
